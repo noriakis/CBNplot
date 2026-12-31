@@ -386,7 +386,7 @@ bnpathplot <- function (results, exp, expSample=NULL, algo="hc",
         } else {
             g <- set.edge.attribute(g, "label", index=E(g), NA)
         }
-        hScore <- hub.score(g, scale = TRUE, weights = E(g)$color)$vector
+        hScore <- hits_scores(g, normalized = TRUE, weights = E(g)$color)$hub
 
         if (!is.null(hub)){
             defHub <- hScore[order(hScore, decreasing=TRUE)][seq_len(hub)]
